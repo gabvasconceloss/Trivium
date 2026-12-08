@@ -2,13 +2,19 @@ import { useNavigate } from 'react-router-dom'
 import AppLayout from '../components/AppLayout'
 import BannerHeader from '../components/BannerHeader'
 import { useAuth } from '../context/AuthContext'
-import { IconLogout } from '../components/icons'
+import IconeDestaque from '../components/IconeDestaque'
+import Interruptor from '../components/Interruptor'
+import { IconBell, IconGraduation, IconLogout, IconMoon, IconSun, IconUserCircle, IconUsers } from '../components/icons'
 
-function Toggle({ ativo, onChange }) {
+function LinhaPreferencia({ tom, icone, titulo, descricao, children }) {
   return (
-    <button onClick={onChange} aria-pressed={ativo} className={`w-11 h-6 rounded-full transition-colors relative touch-target ${ativo ? 'bg-primary' : 'bg-black/15 dark:bg-white/15'}`}>
-      <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${ativo ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
-    </button>
+    <div className="flex items-center justify-between gap-4 py-3 border-b border-border dark:border-white/10 last:border-b-0">
+      <div className="flex items-center gap-3 min-w-0">
+        <IconeDestaque tom={tom}>{icone}</IconeDestaque>
+        <div className="min-w-0"><p className="text-sm font-medium text-ink dark:text-white">{titulo}</p><p className="text-xs text-ink-soft dark:text-white/60">{descricao}</p></div>
+      </div>
+      {children}
+    </div>
   )
 }
 
@@ -24,7 +30,7 @@ export default function Account() {
 
   return (
     <AppLayout>
-      <BannerHeader titulo="Minha Conta" subtitulo="Gerencie suas preferências e informações pessoais." icone={<span className="text-[7rem]">👤</span>} />
+      <BannerHeader titulo="Minha Conta" subtitulo="Gerencie suas preferências e informações pessoais." icone={<IconUserCircle />} />
 
       <div className="grid md:grid-cols-2 gap-4">
         <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-6 flex flex-col items-center text-center">
@@ -32,40 +38,27 @@ export default function Account() {
             {aluno.nome?.[0]?.toUpperCase()}
           </div>
           <p className="font-display font-bold text-lg text-ink dark:text-white mb-1">{aluno.nome}</p>
-          <span className="text-xs font-medium bg-primary-light text-primary px-2.5 py-1 rounded-full mb-4">🎓 Turma: {turma?.nome || '—'}</span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-primary-light text-primary px-2.5 py-1 rounded-full mb-4"><IconGraduation width={15} height={15} /> Turma: {turma?.nome || '—'}</span>
 
           <div className="w-full text-left border-t border-border dark:border-white/10 pt-4 mt-1 space-y-3">
             <div><p className="text-[11px] uppercase tracking-wide text-ink-soft font-semibold">Escola</p><p className="text-sm text-ink dark:text-white">{turma?.escola || 'Não informada'}</p></div>
             <div><p className="text-[11px] uppercase tracking-wide text-ink-soft font-semibold">E-mail</p><p className="text-sm text-ink dark:text-white">{aluno.email}</p></div>
-            <div><p className="text-[11px] uppercase tracking-wide text-ink-soft font-semibold">Código de amigo</p><p className="text-sm text-ink dark:text-white font-mono">{aluno.codigo_indicacao}</p></div>
           </div>
         </div>
 
         <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-6">
           <h2 className="font-display font-semibold text-ink dark:text-white mb-4">Preferências do Sistema</h2>
 
-          <div className="flex items-center justify-between py-3 border-b border-border dark:border-white/10">
-            <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-xl bg-primary-light flex items-center justify-center">🌙</span>
-              <div><p className="text-sm font-medium text-ink dark:text-white">Aparência</p><p className="text-xs text-ink-soft">{prefs.modo_escuro ? 'Modo Escuro' : 'Modo Claro'}</p></div>
-            </div>
-            <Toggle ativo={Boolean(prefs.modo_escuro)} onChange={() => handleTogglePref('modo_escuro')} />
-          </div>
-
-          <div className="flex items-center justify-between py-3 border-b border-border dark:border-white/10">
-            <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-xl bg-ai-light flex items-center justify-center">🔔</span>
-              <div><p className="text-sm font-medium text-ink dark:text-white">Notificações de Aulas da IA</p><p className="text-xs text-ink-soft">Receba alertas de novas curadorias</p></div>
-            </div>
-            <Toggle ativo={Boolean(prefs.notificacoes_ia)} onChange={() => handleTogglePref('notificacoes_ia')} />
-          </div>
-
-          <div className="flex items-center justify-between py-3">
-            <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-xl bg-accent-light flex items-center justify-center">👥</span>
-              <div><p className="text-sm font-medium text-ink dark:text-white">Compartilhamento com a Turma</p><p className="text-xs text-ink-soft">Aparecer no ranking da turma</p></div>
-            </div>
-            <Toggle ativo={Boolean(prefs.compartilhar_turma)} onChange={() => handleTogglePref('compartilhar_turma')} />
+          <div>
+            <LinhaPreferencia tom="primary" icone={prefs.modo_escuro ? <IconMoon /> : <IconSun />} titulo="Aparência" descricao={prefs.modo_escuro ? 'Modo Escuro' : 'Modo Claro'}>
+              <Interruptor rotulo="Modo escuro" ativo={Boolean(prefs.modo_escuro)} onChange={() => handleTogglePref('modo_escuro')} IconeLigado={IconMoon} IconeDesligado={IconSun} />
+            </LinhaPreferencia>
+            <LinhaPreferencia tom="ai" icone={<IconBell />} titulo="Notificações de Aulas da IA" descricao="Receba alertas de novas curadorias">
+              <Interruptor rotulo="Notificações de Aulas da IA" ativo={Boolean(prefs.notificacoes_ia)} onChange={() => handleTogglePref('notificacoes_ia')} />
+            </LinhaPreferencia>
+            <LinhaPreferencia tom="accent" icone={<IconUsers />} titulo="Compartilhamento com a Turma" descricao="Aparecer no ranking da turma">
+              <Interruptor rotulo="Compartilhamento com a Turma" ativo={Boolean(prefs.compartilhar_turma)} onChange={() => handleTogglePref('compartilhar_turma')} />
+            </LinhaPreferencia>
           </div>
 
           <button onClick={handleSair} className="mt-5 flex items-center gap-2 text-sm font-medium text-danger hover:bg-danger/10 rounded-xl px-3 py-2 touch-target">

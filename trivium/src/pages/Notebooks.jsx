@@ -5,7 +5,9 @@ import BannerHeader from '../components/BannerHeader'
 import NotebookCard from '../components/NotebookCard'
 import Modal from '../components/Modal'
 import { SkeletonNotebookGrid } from '../components/Skeleton'
-import { IconPlus } from '../components/icons'
+import IconeCatalogo from '../components/IconeCatalogo'
+import IconeDestaque from '../components/IconeDestaque'
+import { IconLibrary, IconPlus } from '../components/icons'
 import { useAuth } from '../context/AuthContext'
 import { useCadernos } from '../hooks/useCadernos'
 import { CORES_CADERNO, ICONES_CADERNO } from '../lib/utils'
@@ -18,7 +20,7 @@ export default function Notebooks() {
   const [modalAberto, setModalAberto] = useState(false)
   const [nome, setNome] = useState('')
   const [cor, setCor] = useState(CORES_CADERNO[0])
-  const [icone, setIcone] = useState(ICONES_CADERNO[0])
+  const [icone, setIcone] = useState(ICONES_CADERNO[0].chave)
   const [salvando, setSalvando] = useState(false)
   const [excluindo, setExcluindo] = useState(null)
 
@@ -41,7 +43,7 @@ export default function Notebooks() {
 
   return (
     <AppLayout>
-      <BannerHeader titulo="Meus Cadernos" subtitulo="Seu mural de disciplinas e resumos — clique para abrir." icone={<span className="text-[7rem]">📚</span>}
+      <BannerHeader titulo="Meus Cadernos" subtitulo="Seu mural de disciplinas e resumos — clique para abrir." icone={<IconLibrary />}
         acoes={
           <button onClick={() => setModalAberto(true)} className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 transition-colors text-white text-sm font-semibold px-3.5 py-2 rounded-xl touch-target">
             <IconPlus width={16} height={16} /> Novo caderno
@@ -53,7 +55,7 @@ export default function Notebooks() {
 
       {!carregando && cadernos.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-4xl mb-3">📚</p>
+          <IconeDestaque tamanho="lg" className="mb-4"><IconLibrary /></IconeDestaque>
           <p className="font-display font-semibold text-lg mb-1 text-ink dark:text-white">Nenhum caderno ainda</p>
           <p className="text-ink-soft text-sm">Toque em "Novo caderno" para começar a estudar.</p>
         </div>
@@ -88,8 +90,8 @@ export default function Notebooks() {
             <p className="block text-sm font-medium mb-2 text-ink dark:text-white">Ícone</p>
             <div className="flex flex-wrap gap-2">
               {ICONES_CADERNO.map((ic) => (
-                <button type="button" key={ic} onClick={() => setIcone(ic)}
-                  className={`w-9 h-9 rounded-lg text-lg flex items-center justify-center touch-target border-2 ${icone === ic ? 'border-primary bg-primary-light' : 'border-border'}`}>{ic}</button>
+                <button type="button" key={ic.chave} onClick={() => setIcone(ic.chave)} aria-label={ic.nome} title={ic.nome} aria-pressed={icone === ic.chave}
+                  className={`rounded-xl flex items-center justify-center touch-target border-2 transition-colors ${icone === ic.chave ? 'border-primary bg-primary-light text-primary' : 'border-border dark:border-white/15 text-ink-soft hover:border-primary/40 hover:text-primary'}`}><IconeCatalogo valor={ic.chave} /></button>
               ))}
             </div>
           </div>

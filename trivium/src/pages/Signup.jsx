@@ -7,7 +7,7 @@ export default function Signup() {
   const { criarContaAluno, criarContaProfessor } = useAuth()
   const navigate = useNavigate()
 
-  const [tipoConta, setTipoConta] = useState('aluno') // 'aluno' | 'professor'
+  const [tipoConta, setTipoConta] = useState('aluno')
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')

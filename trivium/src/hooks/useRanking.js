@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { traduzirErro } from '../lib/erros'
 
-/** RF11/RN17 — Ranking semanal (XP dos últimos 7 dias) e geral (XP total) da turma. */
 export function useRanking(alunoId, modo = 'semanal') {
   const [ranking, setRanking] = useState([])
   const [carregando, setCarregando] = useState(true)

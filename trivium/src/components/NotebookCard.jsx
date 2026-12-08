@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { formatarTempoRelativo } from '../lib/utils'
+import IconeCatalogo from './IconeCatalogo'
 import { IconClock, IconBook, IconTrash } from './icons'
 
 export default function NotebookCard({ caderno, quantidadeTopicos = 0, onExcluir }) {
@@ -9,7 +10,7 @@ export default function NotebookCard({ caderno, quantidadeTopicos = 0, onExcluir
       onKeyDown={(e) => e.key === 'Enter' && navigate(`/caderno/${caderno.id}`)}
       className="group relative overflow-hidden rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card border-l-4 p-5 min-h-[130px] cursor-pointer hover:-translate-y-0.5 transition-transform touch-target"
       style={{ borderLeftColor: caderno.cor_tema }}>
-      <span className="absolute right-3 top-2 text-5xl opacity-10 select-none">{caderno.icone}</span>
+      <IconeCatalogo valor={caderno.icone} width={84} height={84} strokeWidth={1.4} className="absolute -right-2 -bottom-3 opacity-20" style={{ color: caderno.cor_tema }} />
       <div className="relative z-10 flex items-start justify-between gap-2">
         <h3 className="font-display font-bold text-lg text-ink dark:text-white pr-6">{caderno.nome}</h3>
         {onExcluir && (

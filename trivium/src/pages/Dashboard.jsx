@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import AppLayout from '../components/AppLayout'
 import BannerHeader from '../components/BannerHeader'
+import IconeCatalogo from '../components/IconeCatalogo'
 import StatCard from '../components/StatCard'
+import { IconBookOpen, IconFile, IconFlame, IconGamepad, IconTrending } from '../components/icons'
 import { useAuth } from '../context/AuthContext'
 import { useCadernos } from '../hooks/useCadernos'
 import { useRanking } from '../hooks/useRanking'
@@ -56,17 +58,17 @@ export default function Dashboard() {
   return (
     <AppLayout>
       <BannerHeader
-        titulo={`E aí, ${primeiroNome(aluno.nome)}! 🎉`}
+        titulo={`E aí, ${primeiroNome(aluno.nome)}!`}
         subtitulo={`Faltam ${xpNecessario - xpAtual} XP para o Lvl ${nivelOficial + 1}. Bora fechar a missão de hoje?`}
-        icone={<span className="text-[7rem]">🎮</span>}
+        icone={<IconGamepad />}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <StatCard icone="📄" iconeBg="#EAF0FD" label="Tópicos Criados" valor={aluno.topicos_criados} />
-            <StatCard icone="🔥" iconeBg="#FDECC8" label="Sequência" valor={`${aluno.sequencia_dias} ${aluno.sequencia_dias === 1 ? 'dia' : 'dias'}`} />
-            <StatCard icone="📈" iconeBg="#E2F7F2" label="Média Geral" valor={Number(aluno.media_geral) > 0 ? Number(aluno.media_geral).toFixed(1).replace('.', ',') : '—'} />
+            <StatCard icone={<IconFile />} tom="primary" label="Tópicos Criados" valor={aluno.topicos_criados} />
+            <StatCard icone={<IconFlame />} tom="streak" label="Sequência" valor={`${aluno.sequencia_dias} ${aluno.sequencia_dias === 1 ? 'dia' : 'dias'}`} />
+            <StatCard icone={<IconTrending />} tom="accent" label="Média Geral" valor={Number(aluno.media_geral) > 0 ? Number(aluno.media_geral).toFixed(1).replace('.', ',') : '—'} />
           </div>
 
           <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-5">
@@ -75,7 +77,7 @@ export default function Dashboard() {
             {continuar === null && <p className="text-sm text-ink-soft">Você ainda não tem tópicos em andamento. Crie um caderno e comece a estudar!</p>}
             {continuar && (
               <div className="rounded-xl bg-canvas dark:bg-white/5 p-4 flex items-center gap-4">
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0" style={{ backgroundColor: `${continuar.materias.cor_tema}22` }}>🎬</div>
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${continuar.materias.cor_tema}22`, color: continuar.materias.cor_tema }}><IconBookOpen width={22} height={22} /></div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: continuar.materias.cor_tema }}>{continuar.materias.nome}</p>
                   <p className="font-display font-semibold text-ink dark:text-white truncate">{continuar.titulo}</p>
@@ -101,7 +103,7 @@ export default function Dashboard() {
               {cadernos.slice(0, 4).map((c) => (
                 <button key={c.id} onClick={() => navigate(`/caderno/${c.id}`)}
                   className="rounded-xl overflow-hidden bg-surface dark:bg-[#1B1E36] shadow-card touch-target text-left">
-                  <div className="h-16 flex items-center justify-center text-3xl" style={{ backgroundColor: `${c.cor_tema}22` }}>{c.icone}</div>
+                  <div className="h-16 flex items-center justify-center" style={{ backgroundColor: `${c.cor_tema}22`, color: c.cor_tema }}><IconeCatalogo valor={c.icone} width={30} height={30} strokeWidth={1.6} /></div>
                   <div className="p-2.5">
                     <p className="text-sm font-semibold text-ink dark:text-white truncate">{c.nome}</p>
                   </div>

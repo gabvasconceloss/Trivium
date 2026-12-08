@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import AppLayout from '../../components/AppLayout'
 import BannerHeader from '../../components/BannerHeader'
 import { useAuth } from '../../context/AuthContext'
-import { IconLogout } from '../../components/icons'
+import { IconLogout, IconUserCircle } from '../../components/icons'
 
 export default function ProfessorAccount() {
   const { professor, sair } = useAuth()
@@ -17,7 +17,7 @@ export default function ProfessorAccount() {
 
   return (
     <AppLayout>
-      <BannerHeader titulo="Minha Conta" subtitulo="Dados da sua conta de professor(a)." icone={<span className="text-[7rem]">👤</span>} />
+      <BannerHeader titulo="Minha Conta" subtitulo="Dados da sua conta de professor(a)." icone={<IconUserCircle />} />
 
       <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-6 max-w-md flex flex-col items-center text-center">
         <div className="w-20 h-20 rounded-full bg-primary-light flex items-center justify-center text-primary font-display font-bold text-2xl mb-3">

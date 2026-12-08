@@ -1,7 +1,3 @@
-// Supabase Edge Function: curadoria-videos (Deno)
-// RF14-RF18, RN01, RN02, RN05, RN06, RN08.
-// Secrets necessárias: GEMINI_API_KEY, YOUTUBE_API_KEY
-
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4'
 
 const CORS_HEADERS = {
@@ -24,15 +20,6 @@ function formatarDuracao(iso: string): string {
   return `${String(minutos).padStart(2, '0')}:${ss}`
 }
 
-// A API do Gemini tem um comportamento conhecido e documentado por terceiros:
-// o endpoint ListModels pode listar um modelo (ex: gemini-2.5-flash) como
-// compatível com generateContent mesmo depois dele ter sido aposentado para
-// novas chaves — e a chamada real retorna 404 mesmo assim.
-//
-// A solução recomendada pela própria Google pra esse caso é usar os ALIASES
-// "-latest" (ex: "gemini-flash-latest"), que são ponteiros que a Google
-// sempre mantém redirecionados para um modelo que funciona de verdade.
-// Tentamos os aliases primeiro; só caímos pro ListModels como último recurso.
 const ALIASES_PREFERENCIAIS = ['gemini-flash-latest', 'gemini-pro-latest']
 
 let modeloEmCache: { nome: string; expiraEm: number } | null = null
@@ -51,19 +38,16 @@ function aguardar(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-/** 503 (sobrecarga) e 429 (limite de taxa) são erros transitórios comuns no tier
- * gratuito do Gemini — não é um problema de configuração, só pede retry com espera. */
 async function fetchComRetry(url: string, opcoes: RequestInit, tentativas = 3): Promise<Response> {
   let ultimaResposta: Response
   for (let i = 0; i < tentativas; i++) {
     ultimaResposta = await fetch(url, opcoes)
     if (ultimaResposta.status !== 503 && ultimaResposta.status !== 429) return ultimaResposta
-    if (i < tentativas - 1) await aguardar(600 * (i + 1)) // 600ms, 1200ms, ...
+    if (i < tentativas - 1) await aguardar(600 * (i + 1))
   }
   return ultimaResposta!
 }
 
-/** Testa se um modelo realmente responde a generateContent (não só se está listado). */
 async function modeloFunciona(apiKey: string, modelo: string): Promise<boolean> {
   const resposta = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${apiKey}`,
@@ -87,7 +71,6 @@ async function resolverModeloGemini(apiKey: string): Promise<string> {
     }
   }
 
-  // Último recurso: lista os modelos e tenta um por um até achar um que responda de verdade
   const candidatos = await listarModelosCompativeis(apiKey)
   const ordenados = [
     ...candidatos.filter((n) => n.endsWith('-latest') && /flash/i.test(n)),
@@ -130,7 +113,6 @@ async function gerarTermosDeBusca(materia: string, assunto: string, idade: numbe
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpoRequisicao) }
   )
 
-  // Se o modelo em cache também sumiu entre uma chamada e outra, invalida o cache e tenta mais uma vez
   if (resposta.status === 404) {
     modeloEmCache = null
     modelo = await resolverModeloGemini(apiKey)

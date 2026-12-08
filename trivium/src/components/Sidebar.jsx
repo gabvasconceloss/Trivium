@@ -1,19 +1,19 @@
 import { NavLink } from 'react-router-dom'
-import { IconGrid, IconAward, IconBook, IconActivity, IconCalendar, IconUser, IconLogout, IconChalkboard, IconUsers } from './icons'
+import { IconGrid, IconAward, IconBook, IconClipboardCheck, IconCalendar, IconUser, IconLogout, IconChalkboard, IconSettings } from './icons'
 
 const ITENS_ALUNO = [
   { to: '/dashboard', label: 'Painel', Icon: IconGrid },
   { to: '/conquistas', label: 'Conquistas', Icon: IconAward },
   { to: '/cadernos', label: 'Meus Cadernos', Icon: IconBook },
-  { to: '/atividades', label: 'Atividades', Icon: IconActivity },
+  { to: '/atividades', label: 'Atividades', Icon: IconClipboardCheck },
   { to: '/calendario', label: 'Calendário', Icon: IconCalendar },
   { to: '/perfil', label: 'Meu Perfil', Icon: IconUser },
-  { to: '/conta', label: 'Conta', Icon: IconUser }
+  { to: '/conta', label: 'Conta', Icon: IconSettings }
 ]
 
 const ITENS_PROFESSOR = [
   { to: '/professor/turmas', label: 'Minhas Turmas', Icon: IconChalkboard },
-  { to: '/professor/conta', label: 'Conta', Icon: IconUser }
+  { to: '/professor/conta', label: 'Conta', Icon: IconSettings }
 ]
 
 export default function Sidebar({ aberta, onFechar, papel, aluno, professor, turma, onSair }) {

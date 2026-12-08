@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import AppLayout from '../../components/AppLayout'
 import BannerHeader from '../../components/BannerHeader'
 import Modal from '../../components/Modal'
-import { IconPlus, IconArrowLeft, IconTrash } from '../../components/icons'
+import { IconPlus, IconArrowLeft, IconSchool, IconTrash } from '../../components/icons'
 import { useAuth } from '../../context/AuthContext'
 import { useProfessorTurmaDetalhe } from '../../hooks/useProfessorTurmaDetalhe'
 import { formatarDataCurta } from '../../lib/utils'
@@ -47,7 +47,7 @@ export default function ProfessorTurmaDetalhe() {
 
   return (
     <AppLayout>
-      <BannerHeader titulo={turma.nome} subtitulo={`Código de acesso: ${turma.codigo_acesso} · ${alunos.length} alunos`} icone={<span className="text-[7rem]">🏫</span>}
+      <BannerHeader titulo={turma.nome} subtitulo={`Código de acesso: ${turma.codigo_acesso} · ${alunos.length} alunos`} icone={<IconSchool />}
         acoes={<button onClick={() => navigate('/professor/turmas')} className="flex items-center gap-1 text-white/90 hover:text-white text-sm font-medium touch-target"><IconArrowLeft width={16} height={16} /> Minhas Turmas</button>} />
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-4">

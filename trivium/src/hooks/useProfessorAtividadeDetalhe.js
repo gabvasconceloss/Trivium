@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { traduzirErro } from '../lib/erros'
 
-/** Lançamento de notas (RF05): lista as entregas de uma atividade, uma por aluno. */
 export function useProfessorAtividadeDetalhe(atividadeId) {
   const [atividade, setAtividade] = useState(null)
   const [entregas, setEntregas] = useState([])

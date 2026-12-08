@@ -3,9 +3,8 @@ import { useEffect, useRef, useState } from "react";
 export function useAutosave(valor, onSave, delay = 900) {
   const timeoutRef = useRef(null);
   const primeiraRenderRef = useRef(true);
-  const [status, setStatus] = useState("idle"); // idle, saving, saved, error, offline
+  const [status, setStatus] = useState("idle");
 
-  // Monitora a conexão com a internet
   useEffect(() => {
     function handleOnline() {
       setStatus("idle");
@@ -25,14 +24,12 @@ export function useAutosave(valor, onSave, delay = 900) {
     };
   }, []);
 
-  // Dispara o salvamento automático
   useEffect(() => {
     if (primeiraRenderRef.current) {
       primeiraRenderRef.current = false;
       return;
     }
 
-    // Bloqueia a tentativa de salvar se estiver sem internet
     if (!navigator.onLine) {
       setStatus("offline");
       return;
@@ -53,7 +50,6 @@ export function useAutosave(valor, onSave, delay = 900) {
     }, delay);
 
     return () => clearTimeout(timeoutRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [valor, delay]);
 
   return status;

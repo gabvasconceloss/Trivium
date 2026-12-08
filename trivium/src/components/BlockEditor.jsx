@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import InsertMenu from "./InsertMenu";
-import { IconPlus, IconTrash } from "./icons";
+import Marcador from "./Marcador";
+import { IconPlus, IconTrash, IconX } from "./icons";
 import { gerarId } from "../lib/utils";
 import { supabase } from "../lib/supabaseClient";
 
@@ -76,17 +77,18 @@ function BlocoLista({ bloco, atualizar }) {
           </span>
           <button
             onClick={() => atualizar(itens.filter((_, idx) => idx !== i))}
-            className="opacity-0 group-hover/item:opacity-100 text-ink-soft hover:text-danger text-xs px-1"
+            aria-label="Remover item"
+            className="opacity-0 group-hover/item:opacity-100 focus:opacity-100 text-ink-soft hover:text-danger p-1"
           >
-            ×
+            <IconX width={14} height={14} />
           </button>
         </li>
       ))}
       <button
         onClick={() => atualizar([...itens, ""])}
-        className="text-xs text-primary font-medium mt-1 touch-target"
+        className="inline-flex items-center gap-1 text-xs text-primary font-medium mt-1 touch-target"
       >
-        + item
+        <IconPlus width={13} height={13} /> item
       </button>
     </ul>
   );
@@ -104,12 +106,12 @@ function BlocoChecklist({ bloco, atualizar }) {
     <div className="space-y-1.5">
       {itens.map((item, i) => (
         <div key={i} className="flex items-center gap-2 group/item">
-          <button
+          <Marcador
+            quadrado
+            ativo={item.concluido}
+            rotulo={`Concluir ${item.texto || "item"}`}
             onClick={() => mudarItem(i, "concluido", !item.concluido)}
-            className={`touch-target w-5 h-5 rounded-md border-2 flex items-center justify-center text-[10px] shrink-0 ${item.concluido ? "bg-accent border-accent text-white" : "border-ink-soft/30 text-transparent"}`}
-          >
-            ✓
-          </button>
+          />
           <span
             contentEditable
             suppressContentEditableWarning
@@ -121,17 +123,18 @@ function BlocoChecklist({ bloco, atualizar }) {
           </span>
           <button
             onClick={() => atualizar(itens.filter((_, idx) => idx !== i))}
-            className="opacity-0 group-hover/item:opacity-100 text-ink-soft hover:text-danger text-xs px-1"
+            aria-label="Remover item"
+            className="opacity-0 group-hover/item:opacity-100 focus:opacity-100 text-ink-soft hover:text-danger p-1"
           >
-            ×
+            <IconX width={14} height={14} />
           </button>
         </div>
       ))}
       <button
         onClick={() => atualizar([...itens, { texto: "", concluido: false }])}
-        className="text-xs text-primary font-medium touch-target"
+        className="inline-flex items-center gap-1 text-xs text-primary font-medium touch-target"
       >
-        + item
+        <IconPlus width={13} height={13} /> item
       </button>
     </div>
   );

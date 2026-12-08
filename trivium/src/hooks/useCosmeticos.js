@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { traduzirErro } from '../lib/erros'
 
-/** Catálogo de cosméticos + o que o aluno já desbloqueou (RN19). */
 export function useCosmeticos(alunoId) {
   const [catalogo, setCatalogo] = useState([])
   const [desbloqueados, setDesbloqueados] = useState(new Set())

@@ -1,5 +1,6 @@
 import { usePWAInstall } from '../hooks/usePWAInstall'
 import { useState } from 'react'
+import { IconX } from './icons'
 
 export default function PWAInstallPrompt() {
   const { podeInstalar, instalado, instalar } = usePWAInstall()
@@ -13,7 +14,7 @@ export default function PWAInstallPrompt() {
         <p className="text-xs text-white/60">Acesse mais rápido, direto da tela inicial.</p>
       </div>
       <button onClick={instalar} className="touch-target px-3 py-2 rounded-xl bg-primary text-sm font-semibold shrink-0">Instalar</button>
-      <button onClick={() => setDispensado(true)} aria-label="Dispensar" className="touch-target w-8 h-8 rounded-lg text-white/50 hover:text-white shrink-0">×</button>
+      <button onClick={() => setDispensado(true)} aria-label="Dispensar" className="touch-target w-8 h-8 rounded-lg text-white/50 hover:text-white shrink-0 flex items-center justify-center"><IconX width={18} height={18} /></button>
     </div>
   )
 }

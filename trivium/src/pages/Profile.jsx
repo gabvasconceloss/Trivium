@@ -3,9 +3,10 @@ import AppLayout from '../components/AppLayout'
 import { useAuth } from '../context/AuthContext'
 import { useCosmeticos } from '../hooks/useCosmeticos'
 import { useRanking } from '../hooks/useRanking'
-import { useIndicacao } from '../hooks/useIndicacao'
 import { calcularNivelLocal } from '../lib/utils'
-import { IconLock } from '../components/icons'
+import Avatar from '../components/Avatar'
+import IconeDestaque from '../components/IconeDestaque'
+import { IconEdit, IconFlame, IconLock, IconTrending, IconTrophy, IconUser, IconZap } from '../components/icons'
 
 const NIVEIS_TITULO = ['', 'Novato', 'Aprendiz', 'Explorador', 'Estudioso', 'Veterano', 'Mestre', 'Lenda']
 
@@ -32,8 +33,8 @@ export default function Profile() {
           </span>
         </div>
         <div className="bg-surface dark:bg-[#1B1E36] px-5 md:px-7 pb-5 pt-0 -mt-10 flex items-end gap-4 flex-wrap">
-          <div className="relative w-20 h-20 rounded-full bg-primary-light flex items-center justify-center text-4xl border-4 border-surface dark:border-[#1B1E36] shrink-0">
-            {avatarEmoji(aluno.avatar_ativo)}
+          <div className="relative w-20 h-20 rounded-full bg-primary-light flex items-center justify-center border-4 border-surface dark:border-[#1B1E36] shrink-0">
+            <Avatar chave={aluno.avatar_ativo} className="h-full w-full" />
             <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-streak text-white text-xs font-bold flex items-center justify-center border-2 border-surface dark:border-[#1B1E36]">{nivelOficial}</span>
           </div>
           <div className="flex-1 min-w-0 pb-1">
@@ -48,10 +49,10 @@ export default function Profile() {
       </div>
 
       <div className="flex items-center gap-2 mb-5 border-b border-border dark:border-white/10">
-        {[{ id: 'geral', label: 'Visão geral' }, { id: 'personalizar', label: '✎ Personalizar' }].map((t) => (
+        {[{ id: 'geral', label: 'Visão geral', Icone: IconUser }, { id: 'personalizar', label: 'Personalizar', Icone: IconEdit }].map((t) => (
           <button key={t.id} onClick={() => setAba(t.id)}
-            className={`px-3 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${aba === t.id ? 'border-primary text-primary' : 'border-transparent text-ink-soft hover:text-ink dark:hover:text-white'}`}>
-            {t.label}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${aba === t.id ? 'border-primary text-primary' : 'border-transparent text-ink-soft hover:text-ink dark:hover:text-white'}`}>
+            <t.Icone width={16} height={16} /> {t.label}
           </button>
         ))}
       </div>
@@ -71,10 +72,6 @@ function capaClasse(chave) {
   }
   return mapa[chave] || mapa.capa_padrao
 }
-function avatarEmoji(chave) {
-  const mapa = { avatar_padrao: '🙂', avatar_anime_1: '🧑‍🎤', avatar_anime_2: '👧', avatar_pixel_1: '🧙', avatar_pixel_2: '🧝', avatar_robo_1: '🤖', avatar_emoji_1: '😎' }
-  return mapa[chave] || '🙂'
-}
 function tituloLabel(chave) {
   const mapa = {
     novato_do_saber: '#NovatoDoSaber', cacador_de_xp: '#CaçadorDeXP', coruja_noturna: '#CorujaNoturna',
@@ -86,51 +83,21 @@ function tituloLabel(chave) {
 
 function AbaVisaoGeral({ aluno, pct, nivelOficial }) {
   const { ranking: rankingSemanal } = useRanking(aluno.id, 'semanal')
-  const { resgatar, resgatando } = useIndicacao()
-  const [codigo, setCodigo] = useState('')
-  const [mensagem, setMensagem] = useState(null)
-
-  async function handleResgatar(e) {
-    e.preventDefault()
-    setMensagem(null)
-    try {
-      const r = await resgatar(codigo)
-      setMensagem({ tipo: 'sucesso', texto: `+${r.xp_ganho} XP!` })
-      setCodigo('')
-    } catch (err) {
-      setMensagem({ tipo: 'erro', texto: err.message })
-    }
-  }
-
   const minhaPosicao = rankingSemanal.findIndex((r) => r.eh_voce) + 1
 
   return (
     <div className="grid md:grid-cols-[1fr_320px] gap-4">
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <MiniStat label="XP total" valor={aluno.xp} icone="⚡" />
-          <MiniStat label="Sequência" valor={`${aluno.sequencia_dias} dias`} icone="🔥" />
-          <MiniStat label="Nível" valor={nivelOficial} icone="📈" />
-          <MiniStat label="Ranking turma" valor={minhaPosicao ? `#${minhaPosicao}` : '—'} icone="🏆" />
+          <MiniStat label="XP total" valor={aluno.xp} icone={<IconZap />} tom="primary" />
+          <MiniStat label="Sequência" valor={`${aluno.sequencia_dias} dias`} icone={<IconFlame />} tom="streak" />
+          <MiniStat label="Nível" valor={nivelOficial} icone={<IconTrending />} tom="accent" />
+          <MiniStat label="Ranking turma" valor={minhaPosicao ? `#${minhaPosicao}` : '—'} icone={<IconTrophy />} tom="ai" />
         </div>
 
         <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-5">
           <h3 className="font-display font-semibold text-ink dark:text-white mb-3">Progresso para o próximo nível</h3>
           <div className="h-2.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden"><div className="h-full bg-primary rounded-full" style={{ width: `${pct}%` }} /></div>
-        </div>
-
-        <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-5">
-          <h3 className="font-display font-semibold text-ink dark:text-white mb-3">Indicar um amigo</h3>
-          <p className="text-sm text-ink-soft mb-3">Compartilhe seu código para seus colegas resgatarem XP ao entrar:</p>
-          <div className="font-mono text-lg font-bold text-primary bg-primary-light rounded-xl px-4 py-3 text-center mb-4 tracking-widest">{aluno.codigo_indicacao}</div>
-          <form onSubmit={handleResgatar} className="flex gap-2">
-            <input value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())} placeholder="Resgatar código de um amigo"
-              className="flex-1 h-11 px-3 rounded-xl border border-border bg-canvas dark:bg-white/5 dark:text-white text-sm touch-target" />
-            <button type="submit" disabled={resgatando || !codigo.trim()} className="h-11 px-4 rounded-xl bg-primary text-white text-sm font-semibold touch-target disabled:opacity-60">
-              {resgatando ? '...' : 'Resgatar'}
-            </button>
-          </form>
-          {mensagem && <p className={`text-xs mt-2 ${mensagem.tipo === 'sucesso' ? 'text-accent-dark' : 'text-danger'}`}>{mensagem.texto}</p>}
         </div>
       </div>
 
@@ -151,10 +118,10 @@ function AbaVisaoGeral({ aluno, pct, nivelOficial }) {
   )
 }
 
-function MiniStat({ label, valor, icone }) {
+function MiniStat({ label, valor, icone, tom }) {
   return (
     <div className="rounded-xl bg-surface dark:bg-[#1B1E36] shadow-card p-3.5 flex flex-col gap-1">
-      <span className="text-lg">{icone}</span>
+      <IconeDestaque tom={tom} className="mb-1">{icone}</IconeDestaque>
       <p className="text-lg font-display font-bold text-ink dark:text-white">{valor}</p>
       <p className="text-[11px] text-ink-soft uppercase tracking-wide">{label}</p>
     </div>
@@ -182,7 +149,7 @@ function AbaPersonalizar({ aluno, atualizarPerfil }) {
   return (
     <div className="flex flex-col gap-6">
       <SecaoCosmeticos titulo="Avatar" tipo="avatar" campo="avatar_ativo" ativo={aluno.avatar_ativo} porTipo={porTipo} estaDesbloqueado={estaDesbloqueado} equipar={equipar} salvandoCampo={salvandoCampo}
-        render={(c) => <span className="text-2xl">{c.valor}</span>} />
+        render={(c) => <Avatar chave={c.chave} className="h-12 w-12" />} />
       <SecaoCosmeticos titulo="Moldura" tipo="moldura" campo="moldura_ativa" ativo={aluno.moldura_ativa} porTipo={porTipo} estaDesbloqueado={estaDesbloqueado} equipar={equipar} salvandoCampo={salvandoCampo}
         render={(c) => <span className={`w-8 h-8 rounded-full bg-primary-light ${c.valor}`} />} />
       <SecaoCosmeticos titulo="Capa do Perfil" tipo="capa" campo="capa_ativa" ativo={aluno.capa_ativa} porTipo={porTipo} estaDesbloqueado={estaDesbloqueado} equipar={equipar} salvandoCampo={salvandoCampo}
@@ -207,7 +174,7 @@ function SecaoCosmeticos({ titulo, tipo, campo, ativo, porTipo, estaDesbloqueado
               className={`relative flex flex-col items-center gap-1.5 px-3 py-2.5 rounded-xl border-2 min-w-[72px] touch-target transition-colors ${
                 selecionado ? 'border-primary bg-primary-light' : desbloqueado ? 'border-border hover:border-primary/40' : 'border-border opacity-50 cursor-not-allowed'
               }`}>
-              <div className="w-9 h-9 flex items-center justify-center">{render(c)}</div>
+              <div className="min-w-9 min-h-9 flex items-center justify-center">{render(c)}</div>
               <span className="text-[10px] text-ink-soft text-center leading-tight">{desbloqueado ? c.label : `Nv. ${c.nivel_minimo}`}</span>
               {!desbloqueado && <IconLock width={11} height={11} className="absolute top-1.5 right-1.5 text-ink-soft" />}
             </button>

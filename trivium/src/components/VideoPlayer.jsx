@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconPlay } from './icons'
+import { IconPlay, IconRefresh, IconShield } from './icons'
 
 function CardVideo({ video, onAssistir }) {
   const [tocando, setTocando] = useState(false)
@@ -32,8 +32,8 @@ export default function VideoPlayer({ videos = [], onBuscarNovamente, onAssistir
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-medium text-accent-dark bg-accent-light px-2.5 py-1 rounded-full">🛡 Ambiente Seguro</span>
-        {onBuscarNovamente && <button onClick={onBuscarNovamente} className="text-xs text-primary font-medium touch-target">↻ Buscar novamente</button>}
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-dark bg-accent-light px-2.5 py-1 rounded-full"><IconShield width={14} height={14} /> Ambiente Seguro</span>
+        {onBuscarNovamente && <button onClick={onBuscarNovamente} className="inline-flex items-center gap-1.5 text-xs text-primary font-medium touch-target"><IconRefresh width={14} height={14} /> Buscar novamente</button>}
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {videos.map((video) => <CardVideo key={video.id} video={video} onAssistir={onAssistir} />)}
