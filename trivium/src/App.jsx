@@ -30,7 +30,6 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/criar-conta" element={<Signup />} />
 
-          {/* Aluno */}
           <Route path="/dashboard" element={<Protegida papel="aluno"><Dashboard /></Protegida>} />
           <Route path="/conquistas" element={<Protegida papel="aluno"><Achievements /></Protegida>} />
           <Route path="/cadernos" element={<Protegida papel="aluno"><Notebooks /></Protegida>} />
@@ -41,7 +40,6 @@ export default function App() {
           <Route path="/perfil" element={<Protegida papel="aluno"><Profile /></Protegida>} />
           <Route path="/conta" element={<Protegida papel="aluno"><Account /></Protegida>} />
 
-          {/* Professor */}
           <Route path="/professor/turmas" element={<Protegida papel="professor"><ProfessorTurmas /></Protegida>} />
           <Route path="/professor/turmas/:turmaId" element={<Protegida papel="professor"><ProfessorTurmaDetalhe /></Protegida>} />
           <Route path="/professor/atividades/:atividadeId" element={<Protegida papel="professor"><ProfessorAtividadeDetalhe /></Protegida>} />

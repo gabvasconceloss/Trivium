@@ -4,17 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: "#F5F6FA", // Fundo principal claro
-        surface: "#FFFFFF", // Cards modo claro
-        ink: "#181B2E", // Texto principal
-        "ink-soft": "#6B7280", // Texto secundário
+        canvas: "#F5F6FA",
+        surface: "#FFFFFF",
+        ink: "#181B2E",
+        "ink-soft": "#6B7280",
         primary: { DEFAULT: "#3B5FE0", dark: "#2C48B8", light: "#EAF0FD" },
         accent: { DEFAULT: "#22B8A0", dark: "#189D89", light: "#E2F7F2" },
         ai: { DEFAULT: "#8B5CF6", dark: "#7C3AED", light: "#F1EAFE" },
         streak: { DEFAULT: "#F5A623", light: "#FDECC8" },
         danger: "#E8564C",
-        border: "#E7E8F0", // Bordas modo claro
-        // Novas variáveis semânticas para o Dark Mode facilitarem a manutenção:
+        border: "#E7E8F0",
         dark: {
           canvas: "#0F1222",
           surface: "#1B1E36",

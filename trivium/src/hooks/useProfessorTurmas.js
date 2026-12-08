@@ -3,7 +3,6 @@ import { supabase } from '../lib/supabaseClient'
 import { gerarCodigoAleatorio } from '../lib/utils'
 import { traduzirErro } from '../lib/erros'
 
-/** Lado do PROFESSOR: criar/listar turmas, cada uma com um código de acesso único (RN09). */
 export function useProfessorTurmas(professorId) {
   const [turmas, setTurmas] = useState([])
   const [contagemAlunos, setContagemAlunos] = useState({})
@@ -43,7 +42,7 @@ export function useProfessorTurmas(professorId) {
         return data
       }
       ultimoErro = error
-      if (error.code !== '23505') break // só tenta de novo se for colisão de código único
+      if (error.code !== '23505') break
     }
     throw new Error(traduzirErro(ultimoErro, 'Não foi possível criar a turma.'))
   }, [professorId])

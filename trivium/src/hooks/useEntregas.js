@@ -2,11 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { traduzirErro } from '../lib/erros'
 
-/**
- * Lado do ALUNO: lista as entregas das atividades formais da própria turma
- * (criadas pelo professor) e permite só marcar como entregue — nota é somente
- * leitura aqui (RN12, reforçado também por trigger no banco).
- */
 export function useEntregas(alunoId) {
   const [entregas, setEntregas] = useState([])
   const [carregando, setCarregando] = useState(true)

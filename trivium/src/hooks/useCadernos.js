@@ -28,7 +28,7 @@ export function useCadernos(alunoId) {
 
   const criarCaderno = useCallback(async ({ nome, corTema, icone }) => {
     const { data, error } = await supabase.from('materias')
-      .insert({ aluno_id: alunoId, nome, cor_tema: corTema, icone: icone || '📘' }).select().single()
+      .insert({ aluno_id: alunoId, nome, cor_tema: corTema, icone: icone || 'livro' }).select().single()
     if (error) throw new Error('Não foi possível criar o caderno.')
     setCadernos((prev) => [data, ...prev])
     setContagemTopicos((prev) => ({ ...prev, [data.id]: 0 }))

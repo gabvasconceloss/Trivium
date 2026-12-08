@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import AppLayout from '../components/AppLayout'
 import BannerHeader from '../components/BannerHeader'
 import Modal from '../components/Modal'
-import { IconPlus, IconChevronLeft, IconChevronRight, IconTrash, IconUsers } from '../components/icons'
+import { IconCalendar, IconPlus, IconChevronLeft, IconChevronRight, IconTrash, IconUsers } from '../components/icons'
 import { useAuth } from '../context/AuthContext'
 import { useEventos } from '../hooks/useEventos'
 import { useCadernos } from '../hooks/useCadernos'
@@ -70,7 +70,7 @@ export default function CalendarPage() {
 
   return (
     <AppLayout>
-      <BannerHeader titulo="Gestão de Tempo" subtitulo="Acompanhe seus prazos e planeje sua semana." icone={<span className="text-[7rem]">🗓️</span>} />
+      <BannerHeader titulo="Gestão de Tempo" subtitulo="Acompanhe seus prazos e planeje sua semana." icone={<IconCalendar />} />
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-4">
         <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-5">

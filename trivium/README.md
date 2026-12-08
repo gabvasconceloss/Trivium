@@ -2,7 +2,7 @@
 
 React + Vite (JavaScript) + Supabase + PWA instalável. Dois papéis de usuário
 (Aluno e Professor), XP em ledger com nível calculado, conquistas, ranking
-semanal/geral, indicação de amigos, customização de perfil (avatar/moldura/
+semanal/geral, customização de perfil (avatar/moldura/
 capa/título), editor de notas por blocos, curadoria de vídeos por IA,
 atividades formais criadas pelo professor com entrega/nota por aluno, e
 calendário pessoal.
@@ -26,12 +26,12 @@ considere desativar "Confirm email" em Authentication → Settings.
 ### 3) Banco de dados
 Cole o conteúdo de `supabase/schema.sql` inteiro no SQL Editor e rode. Ele cria:
 - `professores`, `turmas` (com `codigo_acesso` gerado no cadastro da turma),
-  `alunos` (com `nivel`, `codigo_indicacao`, campos de customização de perfil)
+  `alunos` (com `nivel` e campos de customização de perfil)
 - `materias`, `topicos` (editor por blocos), `cache_buscas`
 - `atividades` (criadas só pelo professor, por turma) + `entregas` (uma por aluno)
 - `eventos` (calendário pessoal do aluno — nunca gera XP/nota)
 - `conquistas`, `aluno_conquistas`, `xp_transacoes` (ledger de XP),
-  `indicacoes` (amigo), `cosmeticos`, `aluno_cosmeticos`
+  `cosmeticos`, `aluno_cosmeticos`
 - Todas as funções/triggers de gamificação (`SECURITY DEFINER`) e as policies de RLS
 - Bucket de Storage `notas-imagens`
 
@@ -54,15 +54,10 @@ supabase secrets set YOUTUBE_API_KEY=sua-chave-youtube
 3. Como professor, crie uma atividade na turma (gera entrega pendente para todos os alunos automaticamente).
 4. Como aluno: marque a atividade como entregue (Atividades), crie cadernos/resumos, busque aulas com IA, confira XP/nível/sequência no Dashboard.
 5. Como professor, lance a nota da atividade entregue.
-6. Como aluno, confira em **Meu Perfil**: XP, nível, ranking semanal da turma, indicação de amigos e personalização (avatar/moldura/capa/título — itens bloqueados mostram o nível necessário).
+6. Como aluno, confira em **Meu Perfil**: XP, nível, ranking semanal da turma e personalização (avatar/moldura/capa/título — itens bloqueados mostram o nível necessário).
 
 ## Build de produção
 ```
 npm run build && npm run preview
 ```
 Publique `dist/` em qualquer hospedagem estática com HTTPS.
-
-## Pendência registrada
-O XP de recompensa da indicação de amigo está fixo em 30 XP (função
-`trivium_resgatar_indicacao` em `supabase/schema.sql`) — ajuste quando definir
-o valor final.

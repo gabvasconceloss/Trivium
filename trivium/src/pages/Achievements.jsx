@@ -1,6 +1,7 @@
 import AppLayout from '../components/AppLayout'
 import BannerHeader from '../components/BannerHeader'
 import { ConquistaCardDesbloqueada, ConquistaCardProgresso } from '../components/AchievementCard'
+import { IconClock, IconTrophy } from '../components/icons'
 import { useAuth } from '../context/AuthContext'
 import { useConquistas } from '../hooks/useConquistas'
 
@@ -11,7 +12,7 @@ export default function Achievements() {
   if (carregando) {
     return (
       <AppLayout>
-        <BannerHeader titulo="Conquistas" subtitulo="Acompanhe seu progresso e conquistas." icone={<span className="text-[7rem]">🏆</span>} />
+        <BannerHeader titulo="Conquistas" subtitulo="Acompanhe seu progresso e conquistas." icone={<IconTrophy />} />
         <div className="grid sm:grid-cols-3 gap-4">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-28 rounded-2xl bg-black/5 animate-pulse" />)}</div>
       </AppLayout>
     )
@@ -19,7 +20,7 @@ export default function Achievements() {
 
   return (
     <AppLayout>
-      <BannerHeader titulo="Conquistas" subtitulo="Acompanhe seu progresso e conquistas." icone={<span className="text-[7rem]">🏆</span>} />
+      <BannerHeader titulo="Conquistas" subtitulo="Acompanhe seu progresso e conquistas." icone={<IconTrophy />} />
       {erro && <p className="text-danger text-sm mb-4">{erro}</p>}
 
       <h2 className="font-display font-semibold text-ink dark:text-white mb-3">Conquistas Recentes</h2>
@@ -34,7 +35,7 @@ export default function Achievements() {
 
       <div className="grid md:grid-cols-2 gap-4">
         <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-5">
-          <h2 className="font-display font-semibold text-ink dark:text-white mb-4 flex items-center gap-2">🕐 Histórico de Conquistas</h2>
+          <h2 className="font-display font-semibold text-ink dark:text-white mb-4 flex items-center gap-2"><IconClock className="text-primary" /> Histórico de Conquistas</h2>
           {conquistadas.length === 0 && <p className="text-sm text-ink-soft">Sem conquistas desbloqueadas ainda.</p>}
           <div className="flex flex-col gap-3">
             {conquistadas.map((c) => (
@@ -50,7 +51,7 @@ export default function Achievements() {
         </div>
 
         <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-5">
-          <h2 className="font-display font-semibold text-ink dark:text-white mb-4 flex items-center gap-2">🏆 Ranking da Turma <span className="text-xs text-ink-soft font-normal">(geral)</span></h2>
+          <h2 className="font-display font-semibold text-ink dark:text-white mb-4 flex items-center gap-2"><IconTrophy className="text-streak" /> Ranking da Turma <span className="text-xs text-ink-soft font-normal">(geral)</span></h2>
           {ranking.length === 0 && <p className="text-sm text-ink-soft">Ninguém na turma pontuou ainda.</p>}
           <div className="flex flex-col gap-1">
             {ranking.map((r, i) => (

@@ -1,6 +1,7 @@
 import AppLayout from '../components/AppLayout'
 import BannerHeader from '../components/BannerHeader'
-import { IconCheck, IconUsers } from '../components/icons'
+import IconeDestaque from '../components/IconeDestaque'
+import { IconCheck, IconClipboardCheck, IconUsers } from '../components/icons'
 import { useAuth } from '../context/AuthContext'
 import { useEntregas } from '../hooks/useEntregas'
 import { formatarDataCurta } from '../lib/utils'
@@ -22,7 +23,7 @@ export default function Activities() {
       <BannerHeader
         titulo="Atividades"
         subtitulo="Atividades da sua turma, criadas pelo(a) professor(a) — entregue no prazo para ganhar XP."
-        icone={<span className="text-[7rem]">✅</span>}
+        icone={<IconClipboardCheck />}
       />
 
       <div className="flex items-start gap-2 bg-primary-light text-primary text-xs rounded-xl px-3 py-2.5 mb-5">
@@ -37,7 +38,7 @@ export default function Activities() {
 
       {!carregando && entregas.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-4xl mb-3">✅</p>
+          <IconeDestaque tamanho="lg" className="mb-4"><IconClipboardCheck /></IconeDestaque>
           <p className="font-display font-semibold text-lg mb-1 text-ink dark:text-white">Nenhuma atividade ainda</p>
           <p className="text-ink-soft text-sm">Quando seu(sua) professor(a) criar uma atividade para a turma, ela aparece aqui.</p>
         </div>

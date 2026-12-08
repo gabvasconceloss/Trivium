@@ -27,9 +27,20 @@ export function formatarDataCurta(dataIso) {
 }
 
 export const CORES_CADERNO = ['#3B5FE0', '#22B8A0', '#F5A623', '#E8564C', '#8B5CF6', '#0EA5C4']
-export const ICONES_CADERNO = ['📘', '🧮', '🌎', '🔬', '🎨', '📜', '🗣️', '⚗️', '🎵', '💻']
+export const ICONES_CADERNO = [
+  { chave: 'livro', nome: 'Caderno' },
+  { chave: 'calculo', nome: 'Matemática' },
+  { chave: 'mundo', nome: 'Geografia' },
+  { chave: 'ciencia', nome: 'Ciências' },
+  { chave: 'arte', nome: 'Arte' },
+  { chave: 'historia', nome: 'História' },
+  { chave: 'idiomas', nome: 'Idiomas' },
+  { chave: 'quimica', nome: 'Química' },
+  { chave: 'musica', nome: 'Música' },
+  { chave: 'tecnologia', nome: 'Tecnologia' }
+]
 
-const ALFABETO_CODIGO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789' // sem O/0/I/1 para evitar confusão visual
+const ALFABETO_CODIGO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 
 export function gerarCodigoAleatorio(tamanho = 6) {
   let codigo = ''
@@ -43,12 +54,6 @@ export function primeiroNome(nomeCompleto = '') {
   return nomeCompleto.trim().split(' ')[0] || nomeCompleto
 }
 
-/**
- * Espelha a curva de nível calculada no banco (trivium_calcular_nivel):
- * XP necessário para ir do nível N ao N+1 = 100 + 50*(N-1).
- * Usado só para exibição otimista; o valor oficial sempre vem do banco
- * (alunos.nivel, calculado por trigger) — nunca confiar só nisso para regras de negócio.
- */
 export function calcularNivelLocal(xpTotal) {
   let nivel = 1
   let restante = xpTotal

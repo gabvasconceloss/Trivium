@@ -6,9 +6,12 @@ import { useTopicos } from "../hooks/useTopicos";
 import { useAutosave } from "../hooks/useAutosave";
 import BlockEditor from "../components/BlockEditor";
 import VideoPlayer from "../components/VideoPlayer";
+import IconeCatalogo from "../components/IconeCatalogo";
+import Marcador from "../components/Marcador";
 import Sidebar from "../components/Sidebar";
 import {
   IconArrowLeft,
+  IconChevronRight,
   IconCloud,
   IconSliders,
   IconMoon,
@@ -132,11 +135,17 @@ export default function Topic() {
               <IconArrowLeft width={16} height={16} /> Voltar
             </button>
             <div className="hidden sm:flex items-center gap-1.5 text-sm text-ink-soft truncate ml-2">
-              <span>{caderno.icone}</span>
+              <IconeCatalogo
+                valor={caderno.icone}
+                width={17}
+                height={17}
+                className="shrink-0"
+                style={{ color: caderno.cor_tema }}
+              />
               <span className="font-medium text-ink dark:text-white">
                 {caderno.nome}
               </span>
-              <span>›</span>
+              <IconChevronRight width={14} height={14} className="shrink-0" />
               <span className="truncate">{topico.titulo}</span>
             </div>
             <div className="flex-1" />
@@ -196,12 +205,11 @@ export default function Topic() {
           <div className="max-w-3xl mx-auto">
             <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-6 md:p-8">
               <div className="flex items-center gap-3 mb-1">
-                <button
+                <Marcador
+                  ativo={topico.status_concluido}
+                  rotulo={`Concluir ${topico.titulo}`}
                   onClick={() => alternarConcluido(topico)}
-                  className={`touch-target w-6 h-6 rounded-full border-2 flex items-center justify-center text-[11px] shrink-0 ${topico.status_concluido ? "bg-accent border-accent text-white" : "border-ink-soft/30 text-transparent"}`}
-                >
-                  ✓
-                </button>
+                />
                 <h1
                   contentEditable
                   suppressContentEditableWarning

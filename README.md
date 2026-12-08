@@ -68,7 +68,6 @@ O progresso do aluno é recompensado de forma contínua:
 - **Experiência e níveis:** entregar no prazo, concluir resumos e assistir a aulas rendem experiência, e o aluno sobe de nível.
 - **Conquistas:** metas como pontualidade, frequência e bom desempenho liberam medalhas e bônus.
 - **Ranking da turma:** classificação geral e semanal, incentivando uma competição saudável.
-- **Indicação de colegas:** convidar um amigo para a plataforma gera recompensa.
 - **Personalização de perfil:** avatares, molduras, capas e títulos liberados conforme o aluno evolui.
 
 ## Inteligência artificial com responsabilidade

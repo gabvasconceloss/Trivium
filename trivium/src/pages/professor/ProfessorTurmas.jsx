@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import AppLayout from '../../components/AppLayout'
 import BannerHeader from '../../components/BannerHeader'
 import Modal from '../../components/Modal'
-import { IconPlus, IconUsers, IconTrash } from '../../components/icons'
+import IconeDestaque from '../../components/IconeDestaque'
+import { IconPlus, IconSchool, IconUsers, IconTrash } from '../../components/icons'
 import { useAuth } from '../../context/AuthContext'
 import { useProfessorTurmas } from '../../hooks/useProfessorTurmas'
 
@@ -43,7 +44,7 @@ export default function ProfessorTurmas() {
       <BannerHeader
         titulo="Minhas Turmas"
         subtitulo="Crie turmas e gere o código de acesso para seus alunos."
-        icone={<span className="text-[7rem]">🏫</span>}
+        icone={<IconSchool />}
         acoes={
           <button onClick={() => setModalAberto(true)} className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 transition-colors text-white text-sm font-semibold px-3.5 py-2 rounded-xl touch-target">
             <IconPlus width={16} height={16} /> Nova turma
@@ -56,7 +57,7 @@ export default function ProfessorTurmas() {
 
       {!carregando && turmas.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-4xl mb-3">🏫</p>
+          <IconeDestaque tamanho="lg" className="mb-4"><IconSchool /></IconeDestaque>
           <p className="font-display font-semibold text-lg mb-1 text-ink dark:text-white">Nenhuma turma ainda</p>
           <p className="text-ink-soft text-sm">Crie sua primeira turma para gerar o código de acesso dos alunos.</p>
         </div>

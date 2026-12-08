@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import AppLayout from '../../components/AppLayout'
 import BannerHeader from '../../components/BannerHeader'
-import { IconArrowLeft } from '../../components/icons'
+import { IconArrowLeft, IconClipboard } from '../../components/icons'
 import { useProfessorAtividadeDetalhe } from '../../hooks/useProfessorAtividadeDetalhe'
 import { formatarDataCurta } from '../../lib/utils'
 
@@ -36,7 +36,7 @@ export default function ProfessorAtividadeDetalhe() {
 
   return (
     <AppLayout>
-      <BannerHeader titulo={atividade.titulo} subtitulo={atividade.data_entrega ? `Prazo: ${formatarDataCurta(atividade.data_entrega)}` : 'Sem prazo definido'} icone={<span className="text-[7rem]">📝</span>}
+      <BannerHeader titulo={atividade.titulo} subtitulo={atividade.data_entrega ? `Prazo: ${formatarDataCurta(atividade.data_entrega)}` : 'Sem prazo definido'} icone={<IconClipboard />}
         acoes={<button onClick={() => navigate(`/professor/turmas/${atividade.turma_id}`)} className="flex items-center gap-1 text-white/90 hover:text-white text-sm font-medium touch-target"><IconArrowLeft width={16} height={16} /> Voltar à turma</button>} />
 
       <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card overflow-hidden">

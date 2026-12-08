@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { IconTrash, IconSparkles } from './icons'
+import Marcador from './Marcador'
 import VideoPlayer from './VideoPlayer'
 
 export default function TopicCard({ topico, onToggleConcluido, onExcluir, onBuscarVideos, onAssistir, onAbrir }) {
@@ -12,15 +13,14 @@ export default function TopicCard({ topico, onToggleConcluido, onExcluir, onBusc
   const temVideos = topico.videos_recomendados?.length > 0
   return (
     <div className="rounded-2xl bg-surface dark:bg-[#1B1E36] shadow-card p-4 md:p-5 flex flex-col gap-3">
-      <div className="flex items-start gap-3">
-        <button onClick={(e) => { e.stopPropagation(); onToggleConcluido(topico) }}
-          aria-label={topico.status_concluido ? 'Marcar como pendente' : 'Marcar como concluído'}
-          className={`touch-target w-7 h-7 mt-0.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${topico.status_concluido ? 'bg-accent border-accent text-white' : 'border-ink-soft/30 text-transparent'}`}>✓</button>
+      <div className="flex items-center gap-2">
+        <Marcador ativo={topico.status_concluido} onClick={(e) => { e.stopPropagation(); onToggleConcluido(topico) }}
+          rotulo={`Concluir ${topico.titulo}`} />
         <button className="flex-1 text-left min-w-0" onClick={() => onAbrir(topico)}>
           <h3 className={`font-display font-semibold leading-snug truncate ${topico.status_concluido ? 'line-through text-ink-soft' : 'text-ink dark:text-white'}`}>{topico.titulo}</h3>
         </button>
         <button onClick={(e) => { e.stopPropagation(); onExcluir(topico) }} aria-label={`Excluir tópico ${topico.titulo}`}
-          className="touch-target w-8 h-8 rounded-lg text-ink-soft hover:bg-danger/10 hover:text-danger shrink-0"><IconTrash width={15} height={15} /></button>
+          className="touch-target w-8 h-8 rounded-lg text-ink-soft hover:bg-danger/10 hover:text-danger shrink-0 flex items-center justify-center"><IconTrash width={15} height={15} /></button>
       </div>
       {!temVideos && (
         <button onClick={handleBuscarVideos} disabled={buscando}
